@@ -88,6 +88,8 @@
   --s-7: 96px;
   --s-8: 128px;
   --section-y: clamp(64px, 9vw, 128px);
+  /* Home-page chapters: one shared rhythm. */
+  --chapter-y: clamp(64px, 8vw, 112px);
   --gutter: clamp(16px, 4vw, 64px);
   --content: 1280px;
   --header-h: 64px;

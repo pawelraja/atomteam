@@ -5,6 +5,7 @@ import { anchor } from '../lib/anchors';
 import { getData } from '../lib/data';
 import { copy, fill, pick, type Lang } from '../lib/i18n';
 import { pickPartners } from '../lib/season';
+import { evenColumns } from '../lib/showcase';
 import PartnerLogo from './PartnerLogo.astro';
 
 interface Props {
@@ -62,7 +63,7 @@ const institutional = tier('institutional');
         {technical.length > 0 && (
           <div class="tier">
             <h3 class="tier__label">{tp.tiers.technical}</h3>
-            <ul class="grid grid--tech" role="list">
+            <ul class="grid grid--tech" role="list" style={`--cols:${evenColumns(technical.length, 7)}`}>
               {technical.map((p) => (
                 <li>
                   <PartnerLogo lang={lang} name={p.name} url={p.url} logo={p.logo} size="m" />
@@ -125,7 +126,7 @@ const institutional = tier('institutional');
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .grid--tech {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   }
   .grid--inst {
     grid-template-columns: repeat(2, minmax(0, 1fr));

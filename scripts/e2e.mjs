@@ -105,8 +105,17 @@ const check = (ok, msg) => {
   check(shownCats.length === 1 && shownCats[0] === 'TRACK', `Track filter shows only track rows (${shownCats.join(',')})`);
   await page.locator('#kalendarz-2027-tab').click();
   const current = page.locator('#kalendarz-2027');
-  await current.locator('[data-past-toggle]').click();
-  check((await current.locator('[data-past-toggle]').getAttribute('aria-pressed')) === 'true', 'Show-past toggle reports aria-pressed');
+  const pastRows = await current.locator('[data-row]').evaluateAll((els) => els.filter((e) => e.hidden).length);
+  const toggle = current.locator('[data-past-toggle]');
+  if (pastRows > 0) {
+    await toggle.click();
+    check((await toggle.getAttribute('aria-pressed')) === 'true', 'Show-past toggle reports aria-pressed');
+  } else {
+    check(!(await toggle.isVisible()), 'Show-past toggle is hidden while the season has no past races');
+    await page.locator('#kalendarz-2026-tab').click();
+    await archive.locator('[data-past-toggle]').click();
+    check((await archive.locator('[data-past-toggle]').getAttribute('aria-pressed')) === 'false', 'Show-past toggle reports aria-pressed');
+  }
   await page.close();
 }
 
@@ -127,14 +136,14 @@ const check = (ok, msg) => {
 
   // Files and press photos that aren't supplied yet are not listed; one line says they are coming.
   const files = await page.locator('.file').count();
-  check(files > 0 ? (await page.locator('.file a[href=""]').count()) === 0 : await page.locator('#pliki .pending').isVisible(), files > 0 ? 'Downloads: every listed file is a real link' : 'Downloads: none ready yet, so the "coming soon" line is shown');
+  check(files > 0 ? (await page.locator('.file a[href=""]').count()) === 0 : await page.locator('.pending').isVisible(), files > 0 ? 'Downloads: every listed file is a real link' : 'Downloads: none ready yet, so the "coming soon" line is shown');
   if (await page.locator('[data-photo-filter="track"]').count()) {
     await page.locator('[data-photo-filter="track"]').click();
     const visibleCats = await page.locator('[data-photo-library] li[data-cat]:not([hidden])').evaluateAll((els) => [...new Set(els.map((e) => e.dataset.cat))]);
     check(visibleCats.every((c) => c === 'track'), `Photo filter shows only track photos (${visibleCats.join()})`);
     check((await page.locator('[data-photo-filter="track"]').getAttribute('aria-pressed')) === 'true', 'Photo filter reports aria-pressed');
   } else {
-    check(await page.locator('#zdjecia .pending').isVisible(), 'Photo library: no photos yet, so the "coming soon" line is shown');
+    check(await page.locator('.pending').isVisible(), 'Photo library: no photos yet, so the "coming soon" line is shown');
     check((await page.locator('[data-placeholder^="media/"]').count()) === 0, 'Photo library: no empty photo frames');
   }
   check(!/\[autor \/ credit\]/.test(await page.locator('main').innerText()), 'Media: no placeholder photo credits');

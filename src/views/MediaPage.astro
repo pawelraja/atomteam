@@ -124,12 +124,12 @@ const responseTime = isContactComplete(press) && press?.responseTime ? pick(lang
     lang={lang}
     eyebrow={tm.eyebrow}
     title={tm.title}
-    lead={tm.lead}
+    lead={readyFiles().length && photos.length ? tm.lead : t.mediaTeaser.compactText}
     navLabel={t.a11y.pageNav}
     nav={[
       { href: `#${a('facts')}`, label: tm.nav.facts },
-      { href: `#${a('files')}`, label: tm.nav.files },
-      { href: `#${a('photos')}`, label: tm.nav.photos },
+      ...(readyFiles().length ? [{ href: `#${a('files')}`, label: tm.nav.files }] : []),
+      ...(photos.length ? [{ href: `#${a('photos')}`, label: tm.nav.photos }] : []),
       { href: `#${a('roster')}`, label: tm.nav.roster },
       { href: `#${a('contact')}`, label: tm.nav.press },
     ]}
@@ -194,10 +194,10 @@ const responseTime = isContactComplete(press) && press?.responseTime ? pick(lang
     </div>
   </section>
 
+  {readyFiles().length > 0 && (
   <section class="mc-section mc-section--flush" id={a('files')} data-section="files" aria-labelledby="files-title">
     <div class="container stack">
       <h2 id="files-title" class="h2">{tm.filesTitle}</h2>
-      {readyFiles().length === 0 && <p class="muted pending">{tm.filesPending}</p>}
       <ul class="files" role="list">
         {
           readyFiles().map((f) => (
@@ -232,7 +232,9 @@ const responseTime = isContactComplete(press) && press?.responseTime ? pick(lang
       </ul>
     </div>
   </section>
+  )}
 
+  {photos.length > 0 && (
   <section class="mc-section mc-section--alt" id={a('photos')} data-section="photos" aria-labelledby="photos-title" data-photo-library>
     <div class="container stack">
       <div class="photos-head">
@@ -252,7 +254,6 @@ const responseTime = isContactComplete(press) && press?.responseTime ? pick(lang
         </div>
         )}
       </div>
-      {photos.length === 0 && <p class="muted pending">{tm.photosPending}</p>}
       {photos.length > 0 && (
         <>
       <ul class="photos" role="list">
@@ -287,6 +288,7 @@ const responseTime = isContactComplete(press) && press?.responseTime ? pick(lang
       )}
     </div>
   </section>
+  )}
 
   <section class="mc-section" id={a('roster')} data-section="roster" aria-labelledby="roster-title">
     <div class="container stack">
@@ -346,6 +348,17 @@ const responseTime = isContactComplete(press) && press?.responseTime ? pick(lang
       </div>
     </div>
   </section>
+
+  {(readyFiles().length === 0 || photos.length === 0) && (
+    <section class="pending" id={readyFiles().length === 0 ? a('files') : a('photos')} aria-labelledby="pending-title">
+      <div class="container">
+        <div class="pending__box">
+          <h2 id="pending-title" class="pending__title">{tm.pendingTitle}</h2>
+          <p>{tm.pendingText} <a href={`mailto:${t.team.email}`}>{t.team.email}</a>.</p>
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="mc-section press" data-theme="dark" id={a('contact')} data-section="contact" aria-labelledby="press-title">
     <div class="container press__grid">
@@ -435,6 +448,34 @@ const responseTime = isContactComplete(press) && press?.responseTime ? pick(lang
     margin-top: 16px;
     font-size: 14px;
     color: var(--ink-muted);
+  }
+  .pending {
+    padding-bottom: 104px;
+  }
+  .pending__box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+    gap: 8px 32px;
+    padding: clamp(24px, 3vw, 40px);
+    border-radius: var(--r-card);
+    background: var(--surface-alt);
+  }
+  .pending__title {
+    font-size: var(--fs-h3);
+    line-height: 1.25;
+  }
+  .pending__box p {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  @media (max-width: 767px) {
+    .pending {
+      padding-bottom: 64px;
+    }
+    .pending__box {
+      grid-template-columns: 1fr;
+    }
   }
   .mc-section {
     padding-block: 104px;

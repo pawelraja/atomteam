@@ -47,7 +47,9 @@ const panels = seasons.map((season) => {
   }));
   // A season with no dates yet: one "termin wkrótce" chip per race is noise; the intro already says it.
   const undated = events.every((e) => !e.start);
-  return { season, isCurrent, showPast, groups, undated, id: seasonAnchor(lang, season), count: events.length };
+  // The "show past" switch only appears when there is something for it to show.
+  const hasPast = events.some((e) => eventState(e, today) === 'past');
+  return { season, isCurrent, showPast, groups, undated, hasPast, id: seasonAnchor(lang, season), count: events.length };
 });
 const statusText = tc.status as Record<string, string>;
 const disc = tc.discipline as Record<string, string>;
@@ -116,7 +118,7 @@ const disc = tc.discipline as Record<string, string>;
                 })}
               </ul>
             </nav>
-            <button type="button" class="past-toggle" aria-pressed={p.showPast ? 'true' : 'false'} data-past-toggle>
+            <button type="button" class="past-toggle" hidden={!p.hasPast} aria-pressed={p.showPast ? 'true' : 'false'} data-past-toggle>
               <span class="past-toggle__box" aria-hidden="true" />
               {tc.showPast}
             </button>
@@ -124,7 +126,7 @@ const disc = tc.discipline as Record<string, string>;
 
           <p class="cal-count visually-hidden" role="status" data-count />
 
-          <ol class="months" role="list" data-show-past={p.showPast ? 'true' : 'false'}>
+          <ol class:list={['months', { 'months--undated': p.undated }]} role="list" data-show-past={p.showPast ? 'true' : 'false'}>
             {p.groups.map((g) => (
               <li class="month" data-month-group={g.month}>
                 <h3 class="month__label" id={`${p.id}-${pad(g.month)}`} tabindex="-1">
@@ -318,6 +320,7 @@ const disc = tc.discipline as Record<string, string>;
         more.setAttribute('aria-expanded', String(state.expanded));
         counter.textContent = plural(c.count, shown + collapsedRows, lang);
         pastBtn.setAttribute('aria-pressed', String(state.showPast));
+        pastBtn.hidden = ![...isPast.values()].some(Boolean);
         panel.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
           b.setAttribute('aria-pressed', String(b.dataset.filter === state.filter)),
         );
@@ -482,6 +485,9 @@ const disc = tc.discipline as Record<string, string>;
     font: 400 var(--fs-body-sm) / 1.2 var(--font);
     cursor: pointer;
   }
+  .past-toggle[hidden] {
+    display: none;
+  }
   .past-toggle__box {
     width: 36px;
     height: 20px;
@@ -541,6 +547,28 @@ const disc = tc.discipline as Record<string, string>;
     align-items: center;
     padding: 14px var(--s-3);
     border-bottom: 1px solid var(--line);
+  }
+  /* A season without dates has no date or status column to leave empty. */
+  .months--undated .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .months--undated .row__date,
+  .months--undated .row__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .months--undated .row__meta {
+    justify-content: flex-end;
+  }
+  .row {
+    position: relative;
+    transition: background-color 0.15s;
+  }
+  .row:has(.row__link):hover {
+    background: var(--surface-alt);
   }
   .row__date {
     font-weight: 700;
@@ -640,16 +668,23 @@ const disc = tc.discipline as Record<string, string>;
     margin-top: var(--s-6);
   }
 
-  /* Mobile: two lines — date + name, then place · discipline/class · status. */
+  /* Mobile: date and name on the first line, then place on the left and discipline/class on the right. */
   @media (max-width: 899px) {
     .row {
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas:
-        'date name name'
-        'place meta status';
+        'date status'
+        'name name'
+        'place meta';
       gap: 4px var(--s-3);
       align-items: baseline;
       padding: 14px 4px;
+    }
+    .months--undated .row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'name name'
+        'place meta';
     }
     .row__main {
       display: contents;
@@ -664,7 +699,6 @@ const disc = tc.discipline as Record<string, string>;
     }
     .row__place {
       grid-area: place;
-      white-space: nowrap;
     }
     .row__meta {
       grid-area: meta;

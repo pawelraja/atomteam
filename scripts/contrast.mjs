@@ -33,7 +33,6 @@ const pairs = [
   ['Focus · pink ring on the hero scrim (non-text 3:1)', '#ff66ed', '#482140', 3],
   ['Status bar · lilac text on plum', '#f1eef3', '#2b0020', 4.5],
   ['Status bar · pink link on plum', '#ff66ed', '#2b0020', 4.5],
-  ['Hero · credential terms (ink-muted) on scrim', '#c0b8be', '#482140', 4.5],
   ['Numbers · ink-muted labels on white', '#4f4f4f', '#ffffff', 4.5],
   ['Pathway · violet line and circles on white (graphic 3:1)', '#8c00ff', '#ffffff', 3],
   ['Pathway · ink-on-accent in the pink Elite circle', '#2b0020', '#ff66ed', 4.5],

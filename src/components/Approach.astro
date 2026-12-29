@@ -2,6 +2,7 @@
 // "One team from junior to elite": the pathway U19 → U23 → Elite with rider counts from
 // riders.json, and three pillars. Staff size comes from staff.json, the UCI races from the calendar.
 import { anchor } from '../lib/anchors';
+import { factVars } from '../lib/facts';
 import { getData } from '../lib/data';
 import { copy, fill, plural, typo, type Lang } from '../lib/i18n';
 import { CATEGORY_ORDER, listJoin, rosterSplit, topUciRaces } from '../lib/showcase';
@@ -56,7 +57,7 @@ const id = variant === 'chapter' ? 'approach-title' : 'pathway-title';
         <p class="eyebrow">{ta.eyebrow}</p>
         <h2 id={id} class="chapter">{ta.title}</h2>
       </div>
-      <p class="approach__lead">{ta.lead}</p>
+      {variant === 'chapter' && <p class="approach__lead">{fill(t.hero.summary, factVars(lang), lang)}</p>}
     </div>
 
     {
@@ -108,7 +109,7 @@ const id = variant === 'chapter' ? 'approach-title' : 'pathway-title';
 
 <style>
   .approach {
-    padding-block: 120px;
+    padding-block: var(--chapter-y);
   }
   .approach__inner {
     display: grid;
@@ -130,9 +131,6 @@ const id = variant === 'chapter' ? 'approach-title' : 'pathway-title';
     font-size: 17px;
     line-height: 1.47;
     color: var(--ink-muted);
-  }
-  .approach--pathway .approach__head {
-    display: none;
   }
 
   /* Pathway: a violet line through three circles. Violet, not pink: pink on white is 2.5:1. */

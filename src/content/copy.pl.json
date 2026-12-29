@@ -83,20 +83,13 @@
     "details": "Szczegóły"
   },
   "hero": {
+    "mission": "Drużyna {UCI_STATUS} i drużyna juniorska z Wrocławia. Od {founded} roku.",
     "eyebrow": "{TEAM} · kobieca drużyna kolarska",
     "title": "Jesteśmy dla kobiecego kolarstwa.",
     "summary": "{TEAM} to kobieca drużyna kolarska {UCI_STATUS} z Wrocławia, założona w {founded} roku, z własną drużyną juniorek. W sezonie {statsSeason}: {statsRiders}, {titles} i {races} w {countries}.",
     "primary": "Poznaj zespół",
     "secondary": "Kalendarz {season}",
-    "alt": "Zawodniczki {TEAM} jadą w szyku drogą pod skalną ścianą",
-    "credentialsLabel": "Drużyna w faktach",
-    "credentials": {
-      "licence": { "term": "Licencja", "value": "{UCI_STATUS}" },
-      "juniors": { "term": "Juniorki", "value": "Drużyna U19" },
-      "base": { "term": "Siedziba", "value": "Wrocław /POL" },
-      "founded": { "term": "Założona", "value": "{founded}" },
-      "programme": { "term": "Program", "value": "Klub Pro · MSiT" }
-    }
+    "alt": "Zawodniczki {TEAM} jadą w szyku drogą pod skalną ścianą"
   },
   "numbers": {
     "label": "Sezon {season} w liczbach",
@@ -108,7 +101,7 @@
       "many": "zawodniczek w sezonie {season}:",
       "other": "zawodniczki w sezonie {season}:"
     },
-    "split": "{u19} × U19, {u23} × U23, {elite} × Elita",
+    "split": "{u19} × U19, {u23} × U23, {elite} × Elita",
     "races": {
       "0": "wyścigów i mistrzostw w kalendarzu {season}",
       "1": "wyścig w kalendarzu {season}",
@@ -145,7 +138,6 @@
   "approach": {
     "eyebrow": "Nasze podejście",
     "title": "Jedna drużyna od juniorki do elity.",
-    "lead": "Zawodniczki rosną u nas w jednej strukturze: ten sam sztab, te same standardy treningu i sprzętu, coraz wyższy poziom wyścigów.",
     "pathwayLabel": "Ścieżka rozwoju w drużynie",
     "stages": {
       "U19": { "badge": "U19", "name": "Juniorki", "text": "Szosa, tor i przełaj, mistrzostwa Polski i Europy juniorek." },
@@ -172,12 +164,12 @@
           "8": "Ośmioosobowy sztab, jeden plan.",
           "other": "{n}-osobowy sztab, jeden plan."
         },
-        "text": "Dyrektorki sportowe, trenerka, menedżer zespołu, mechanik i lekarz. Plan startów, treningu i regeneracji prowadzony w jednym miejscu."
+        "text": "Dyrektorki sportowe, trenerka, menedżer zespołu, mechanik i lekarz."
       },
       "clubPro": {
         "eyebrow": "Klub Pro",
         "title": "W elitarnym programie Ministerstwa Sportu.",
-        "text": "Program wspiera kluby z najlepszymi wynikami w szkoleniu dzieci i młodzieży, ocenianymi w Systemie Sportu Młodzieżowego."
+        "text": "Program wspiera kluby z najlepszymi wynikami w szkoleniu dzieci i młodzieży."
       },
       "uci": {
         "eyebrow": "Wyścigi UCI",
@@ -292,14 +284,9 @@
       "staff": "Sztab"
     },
     "juniorIntro": "Biała koszulka z różowymi rękawami? To nasze juniorki.",
-    "roles": {
-      "continental": "Drużyna Continental",
-      "junior": "Juniorka · U19"
-    },
     "staffChip": "SZTAB",
     "newPill": "Nowa w {season}",
     "emptySquad": "Skład tej drużyny ogłosimy wkrótce.",
-    "profileLink": "Profil",
     "allRiders": "Cały zespół"
   },
   "teaser": {
@@ -323,6 +310,8 @@
     "allPartners": "Wszyscy partnerzy"
   },
   "mediaTeaser": {
+    "compactTitle": "Piszesz o nas?",
+    "compactText": "Fakty, notka o drużynie i portrety zawodniczek do pobrania. Bez logowania.",
     "eyebrow": "Dla mediów",
     "title": "Materiały gotowe do publikacji.",
     "link": "Strefa mediów",
@@ -350,8 +339,9 @@
       "other": "{n} dnia do startu"
     },
     "addToCalendar": "Dodaj do kalendarza",
-    "soonTitle": "Kalendarz {season} już wkrótce.",
+    "soonTitle": "Sezon {season}: terminy wkrótce.",
     "soonLine": "Daty potwierdzamy, gdy organizatorzy je publikują.",
+    "soonNext": "Kolejne starty {month}.",
     "soonMonth": "Sezon rusza {month}.",
     "monthsIn": [
       "w styczniu",
@@ -498,6 +488,7 @@
     "instagram": "Instagram",
     "results": "Wyniki.",
     "resultsLead": "Miejsca w pierwszej dziesiątce. Każdy wynik ma link do źródła.",
+    "stats": { "wins": "1. miejsca", "podiums": "podia", "topTen": "top 10", "label": "Sezon {season} w liczbach" },
     "noResults": "Wyniki tej zawodniczki pojawią się tu w trakcie sezonu.",
     "download": "Pobierz portret (JPG, {size})",
     "downloadSoon": "Portret do pobrania wkrótce",
@@ -857,8 +848,8 @@
     "photoSoon": "Wkrótce",
     "faqLead": "Najczęstsze pytania o drużynę (poziom UCI, skład, wyniki, sprzęt):",
     "faqLink": "Pytania i odpowiedzi",
-    "filesPending": "Logotypy i pliki prasowe opublikujemy wkrótce. Portrety zawodniczek można już pobrać z tabeli składu poniżej.",
-    "photosPending": "Zdjęcia z wyścigów w pełnej rozdzielczości opublikujemy wkrótce.",
+    "pendingTitle": "Logotypy i zdjęcia.",
+    "pendingText": "Logotypy i zdjęcia z wyścigów w pełnej rozdzielczości opublikujemy tu wkrótce. Potrzebujesz ich wcześniej? Napisz:",
     "rosterTitle": "Skład {season}.",
     "rosterNote": "Skład {next} pojawi się tu w dniu prezentacji drużyny.",
     "rosterTable": {

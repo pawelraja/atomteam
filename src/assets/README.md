@@ -12,8 +12,8 @@ Every picture on the site has a fixed slot. Until a file is supplied, the page s
 
 | File | Crop | Minimum size | Notes |
 |---|---|---|---|
-| `hero.jpg` | 16:9 | 2560 × 1440 | Desktop. Keep the lower third calm: the headline sits there on a plum wash. |
-| `hero-mobile.jpg` | 4:5 | 1080 × 1350 | Phones. Optional — without it, `hero.jpg` is centre-cropped. |
+| `hero.jpg` | 16:9 | 2560 × 1440 | Desktop. Riders in the middle of the frame, with calm road below: the page moves the photo up so they sit above the headline, and the bottom third disappears under plum. |
+| `hero-mobile.jpg` | 4:5 | 1080 × 1350 | Phones. Riders in the middle of the frame, as above. Optional — without it, `hero.jpg` is centre-cropped. |
 
 ## Race photos on the home page (`src/assets/photos/`)
 

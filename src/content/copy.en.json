@@ -83,20 +83,13 @@
     "details": "Details"
   },
   "hero": {
+    "mission": "A {UCI_STATUS} team and a junior squad from Wrocław, Poland. Since {founded}.",
     "eyebrow": "{TEAM} · women's cycling team",
     "title": "We are for women's cycling.",
     "summary": "{TEAM} is a {UCI_STATUS} women's cycling team from Wrocław, Poland, founded in {founded}, with its own junior squad. In {statsSeason}: {statsRiders}, {titles} and {races} in {countries}.",
     "primary": "Meet the team",
     "secondary": "{season} calendar",
-    "alt": "{TEAM} riders in a paceline on a road beneath a rock face",
-    "credentialsLabel": "The team in facts",
-    "credentials": {
-      "licence": { "term": "Licence", "value": "{UCI_STATUS}" },
-      "juniors": { "term": "Juniors", "value": "U19 team" },
-      "base": { "term": "Base", "value": "Wrocław /POL" },
-      "founded": { "term": "Founded", "value": "{founded}" },
-      "programme": { "term": "Programme", "value": "Club Pro · Ministry of Sport" }
-    }
+    "alt": "{TEAM} riders in a paceline on a road beneath a rock face"
   },
   "numbers": {
     "label": "Season {season} in numbers",
@@ -108,7 +101,7 @@
       "many": "riders in {season}:",
       "other": "riders in {season}:"
     },
-    "split": "{u19} × U19, {u23} × U23, {elite} × Elite",
+    "split": "{u19} × U19, {u23} × U23, {elite} × Elite",
     "races": {
       "0": "races and championships on the {season} calendar",
       "1": "race on the {season} calendar",
@@ -145,7 +138,6 @@
   "approach": {
     "eyebrow": "Our approach",
     "title": "One team from junior to elite.",
-    "lead": "Riders develop in one structure: the same staff, the same standards for training and equipment, and a steadily higher level of racing.",
     "pathwayLabel": "Rider pathway within the team",
     "stages": {
       "U19": { "badge": "U19", "name": "Juniors", "text": "Road, track and cyclocross; Polish and European junior championships." },
@@ -172,12 +164,12 @@
           "8": "An eight-person staff, one plan.",
           "other": "A {n}-person staff, one plan."
         },
-        "text": "Sport directors, a coach, a team manager, a mechanic and a doctor. Racing, training and recovery are planned in one place."
+        "text": "Sport directors, a coach, a team manager, a mechanic and a doctor."
       },
       "clubPro": {
         "eyebrow": "Club Pro",
         "title": "Part of the Ministry of Sport's elite programme.",
-        "text": "The programme supports clubs with the best results in developing children and young athletes, as ranked by Poland's Youth Sport System."
+        "text": "The programme supports clubs with the best results in developing children and young athletes."
       },
       "uci": {
         "eyebrow": "UCI races",
@@ -292,14 +284,9 @@
       "staff": "Staff"
     },
     "juniorIntro": "White jersey with pink sleeves? That's our junior team.",
-    "roles": {
-      "continental": "Continental team",
-      "junior": "Junior · U19"
-    },
     "staffChip": "STAFF",
     "newPill": "New for {season}",
     "emptySquad": "This squad will be announced soon.",
-    "profileLink": "Profile",
     "allRiders": "Full team"
   },
   "teaser": {
@@ -323,6 +310,8 @@
     "allPartners": "All partners"
   },
   "mediaTeaser": {
+    "compactTitle": "Writing about us?",
+    "compactText": "Facts, a team boilerplate and rider portraits to download. No login.",
     "eyebrow": "For media",
     "title": "Ready-to-publish materials.",
     "link": "Media centre",
@@ -350,8 +339,9 @@
       "other": "{n} days to go"
     },
     "addToCalendar": "Add to calendar",
-    "soonTitle": "{season} calendar coming soon.",
+    "soonTitle": "Season {season}: dates coming soon.",
     "soonLine": "Dates are confirmed as race organisers publish them.",
+    "soonNext": "Next races in {month}.",
     "soonMonth": "Season opens in {month}.",
     "monthsIn": [
       "January",
@@ -498,6 +488,7 @@
     "instagram": "Instagram",
     "results": "Results.",
     "resultsLead": "Top-10 places. Every result links to its source.",
+    "stats": { "wins": "1st places", "podiums": "podiums", "topTen": "top 10", "label": "Season {season} in numbers" },
     "noResults": "Her results will appear here during the season.",
     "download": "Download portrait (JPG, {size})",
     "downloadSoon": "Portrait download coming soon",
@@ -857,8 +848,8 @@
     "photoSoon": "Coming soon",
     "faqLead": "Common questions about the team (UCI level, roster, results, equipment):",
     "faqLink": "Questions and answers",
-    "filesPending": "Logos and press files are coming soon. Rider portraits can already be downloaded from the roster table below.",
-    "photosPending": "Full-resolution race photos are coming soon.",
+    "pendingTitle": "Logos and photos.",
+    "pendingText": "Logos and full-resolution race photos will be published here soon. Need them sooner? Write to:",
     "rosterTitle": "{season} roster.",
     "rosterNote": "The {next} roster will appear here on the day of the team presentation.",
     "rosterTable": {

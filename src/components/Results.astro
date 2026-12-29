@@ -59,7 +59,7 @@ const view = resultsView();
 
 <style>
   .results {
-    padding-block: 120px;
+    padding-block: var(--chapter-y);
     background: var(--surface);
     color: var(--ink);
   }
@@ -94,7 +94,7 @@ const view = resultsView();
   }
   .honours dd {
     order: -1;
-    font-size: 72px;
+    font-size: var(--fs-number);
     line-height: 1;
     letter-spacing: var(--ls-number);
     font-variant-numeric: tabular-nums;
@@ -128,7 +128,7 @@ const view = resultsView();
       padding-block: 64px;
     }
     .honours dd {
-      font-size: 56px;
+      font-size: 64px;
     }
   }
 </style>

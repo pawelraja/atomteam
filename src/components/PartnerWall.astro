@@ -9,6 +9,7 @@ import { copy, fill, pick, type Lang } from '../lib/i18n';
 import { partnerLogoExists } from '../lib/images';
 import type { Partner } from '../lib/schemas';
 import { pickPartners } from '../lib/season';
+import { evenColumns } from '../lib/showcase';
 
 interface Props {
   lang: Lang;
@@ -69,7 +70,7 @@ const logo = (p: Partner) => (partnerLogoExists(p.logo) ? `/partners/${p.logo}` 
           (technicalLogos ? (
             <div class="technical">
               <h3 class="technical__label">{tw.technical}</h3>
-              <ul class="technical__logos" role="list">
+              <ul class="technical__logos" role="list" style={`--cols:${evenColumns(technical.length, 8)}`}>
                 {technical.map((p) => (
                   <li>
                     <a href={p.url} target="_blank" rel="noopener sponsored">
@@ -100,7 +101,7 @@ const logo = (p: Partner) => (partnerLogoExists(p.logo) ? `/partners/${p.logo}` 
 
 <style>
   .wall {
-    padding-block: 96px;
+    padding-block: var(--chapter-y);
   }
   .wall__inner {
     display: grid;
@@ -218,7 +219,7 @@ const logo = (p: Partner) => (partnerLogoExists(p.logo) ? `/partners/${p.logo}` 
   }
   .technical__logos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: 12px;
   }
   .technical__logos a {
@@ -259,7 +260,12 @@ const logo = (p: Partner) => (partnerLogoExists(p.logo) ? `/partners/${p.logo}` 
     .tile__name {
       font-size: 32px;
     }
-    .tile--main,
+    .tiles {
+      gap: 8px;
+    }
+    .tile--main {
+      grid-column: span 4;
+    }
     .tile--inst {
       grid-column: span 6;
     }

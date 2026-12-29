@@ -1,6 +1,7 @@
 ---
-// Home hero: a full-screen photo. Evergreen by design: nothing here changes with the season
-// except the year on the calendar button. Seasonal news lives in the status bar.
+// Home hero: a full-screen photo with three short lines of text under the riders. The photo is
+// shifted up (--hero-shift) so the riders sit clear of the headline. Evergreen by design: nothing
+// here changes with the season except the year on the calendar button. Seasonal news lives in the status bar.
 import { anchor } from '../lib/anchors';
 import { getData } from '../lib/data';
 import { HERO_DESKTOP_MEDIA, HERO_MOBILE_MEDIA, heroSources } from '../lib/hero';
@@ -15,14 +16,9 @@ const { lang } = Astro.props;
 const { site } = getData();
 const t = copy(lang);
 const { desktop, mobile } = await heroSources();
-const c = t.hero.credentials;
-const credentials = [
-  { ...c.licence, mobile: true },
-  { ...c.juniors, mobile: false },
-  { ...c.base, mobile: false },
-  { ...c.founded, mobile: true },
-  { ...c.programme, mobile: true },
-].map((x) => ({ ...x, value: fill(x.value, { founded: site.foundedYear }, lang) }));
+// "Team · what it is": phones show only the second half (the header right above names the team);
+// the heading keeps both for screen readers and search.
+const [teamName, ...kind] = fill(t.hero.eyebrow, factVars(lang), lang).split(' · ');
 ---
 
 <section class="hero" id={anchor(lang, 'top')} data-section="top" data-theme="dark" aria-labelledby="hero-title">
@@ -54,26 +50,16 @@ const credentials = [
   <div class="hero__content container">
     <!-- The eyebrow (team name) is part of the H1, so the page's main heading names the team. -->
     <h1 id="hero-title" class="hero__heading">
-      <span class="hero__eyebrow">{t.hero.eyebrow}</span><span class="visually-hidden">. </span>
+      <span class="hero__eyebrow"><span class="hero__team">{teamName} · </span>{kind.join(' · ')}</span><span class="visually-hidden">. </span>
       <span class="hero__title">{t.hero.title}</span>
     </h1>
     <div class="hero__row">
-      <p class="hero__mission">{fill(t.hero.summary, factVars(lang), lang)}</p>
+      <p class="hero__mission">{fill(t.hero.mission, factVars(lang), lang)}</p>
       <div class="hero__buttons">
         <a class="btn btn--secondary hero__secondary" href={route(lang, 'calendar')}>{fill(t.hero.secondary, { season: site.currentSeason }, lang)}</a>
         <a class="btn btn--primary" href={route(lang, 'team')}>{t.hero.primary}</a>
       </div>
     </div>
-    <dl class="credentials" aria-label={t.hero.credentialsLabel}>
-      {
-        credentials.map((x) => (
-          <div class:list={{ 'desk-only': !x.mobile }}>
-            <dt>{x.term}</dt>
-            <dd>{x.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
   </div>
 </section>
 
@@ -83,14 +69,16 @@ const credentials = [
     display: grid;
     align-items: end;
     min-height: calc(100svh - var(--status-h));
-    background: #3f273c;
+    background: var(--surface);
     color: var(--ink);
     isolation: isolate;
     overflow: hidden;
   }
+  /* The picture is moved up; the plum ground under it carries the headline. */
   .hero__media {
+    --hero-shift: 20%;
     position: absolute;
-    inset: 0;
+    inset: calc(-1 * var(--hero-shift)) 0 var(--hero-shift);
     z-index: -1;
   }
   .hero__media picture,
@@ -102,12 +90,12 @@ const credentials = [
   .hero__media img {
     object-fit: cover;
   }
-  /* Plum scrim: keeps the copy at 4.5:1+ over the lightest part of any photo. */
+  /* Plum wash: clear over the riders, solid where the picture ends. */
   .hero__media::after {
     content: '';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(43, 0, 32, 0.15) 0, rgba(43, 0, 32, 0.35) 35%, rgba(43, 0, 32, 0.9) 70%);
+    inset: 0 0 -1px;
+    background: linear-gradient(to bottom, rgba(43, 0, 32, 0) 70%, #2b0020 100%);
   }
   .hero__ph {
     position: relative;
@@ -125,14 +113,35 @@ const credentials = [
   }
   .hero__content {
     display: grid;
-    gap: 28px;
-    padding-top: calc(var(--header-h) + 96px);
+    gap: 24px;
+    padding-block: calc(var(--header-h) + 96px) clamp(28px, 4vw, 56px);
+  }
+  /* A second wash belongs to the text, not the photo: it starts just above the team name, so the
+     headline keeps 4.5:1 on any picture and on short screens where it climbs over the riders. */
+  .hero__content {
+    position: relative;
+  }
+  .hero__content::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: calc(var(--header-h) + 96px - 32px);
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, rgba(43, 0, 32, 0) 0, rgba(43, 0, 32, 0.72) 76px, rgba(43, 0, 32, 0.9) 200px, #2b0020 320px);
   }
   .hero__heading {
     display: grid;
-    gap: inherit;
+    gap: 20px;
   }
+  /* The team name sits on the photo: a plum backing keeps the pink at 4.5:1 on any picture. */
   .hero__eyebrow {
+    justify-self: start;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: rgba(43, 0, 32, 0.86);
     font-size: 14px;
     font-weight: 400;
     line-height: 1.4;
@@ -157,7 +166,7 @@ const credentials = [
     max-width: 560px;
     font-size: 20px;
     line-height: 1.4;
-    color: var(--ink-muted);
+    color: var(--ink);
   }
   .hero__buttons {
     display: flex;
@@ -169,35 +178,6 @@ const credentials = [
     font-weight: 400;
   }
 
-  /* Credential strip */
-  .credentials {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    margin-top: 20px;
-    border-top: 1px solid rgba(241, 238, 243, 0.28);
-  }
-  .credentials div {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 20px 20px 28px;
-  }
-  .credentials div:first-child {
-    padding-left: 0;
-  }
-  .credentials div + div {
-    border-left: 1px solid rgba(241, 238, 243, 0.28);
-  }
-  dt {
-    font-size: 12px;
-    letter-spacing: var(--ls-eyebrow);
-    text-transform: uppercase;
-    color: var(--ink-muted);
-  }
-  dd {
-    font-size: 18px;
-    color: var(--ink);
-  }
   @media (max-width: 1023px) {
     .hero__row {
       flex-direction: column;
@@ -207,16 +187,24 @@ const credentials = [
   @media (max-width: 699px) {
     .hero__content {
       gap: 18px;
-      padding-top: calc(var(--header-h) + 64px);
     }
-    /* On phones the eyebrow sits over the light top of the photo, where the plum wash is thin:
-       a plum backing keeps the pink text at 4.5:1 whatever the picture. */
+    .hero__media {
+      --hero-shift: 24%;
+    }
+    .hero__heading {
+      gap: 14px;
+    }
     .hero__eyebrow {
-      justify-self: start;
       padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(43, 0, 32, 0.8);
-      font-size: 13px;
+      font-size: 12px;
+    }
+    .hero__team {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
     .hero__mission {
       font-size: 16px;
@@ -225,26 +213,6 @@ const credentials = [
       flex-direction: column-reverse;
       align-self: stretch;
       gap: 10px;
-    }
-    .credentials {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-top: 0;
-    }
-    .credentials .desk-only {
-      display: none;
-    }
-    .credentials div {
-      padding: 14px 0 20px 12px;
-    }
-    .credentials div:nth-child(1) {
-      padding-left: 0;
-    }
-    /* Short labels stay visible on phones: "2016" alone doesn't say it is the founding year. */
-    dt {
-      font-size: 12px;
-    }
-    dd {
-      font-size: 14px;
     }
   }
 </style>

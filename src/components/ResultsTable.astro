@@ -26,10 +26,12 @@ interface Props {
 }
 const { lang, rows, events, caption, variant = 'featured', captionHidden = false, season } = Astro.props;
 const href = (eventId: string) => (season === undefined ? null : raceHref(lang, season, eventId));
-const classification = (r: Result) => [stageLabel(r.stage, tr.stages), categoryLabel(r.category, tr.categories)].filter(Boolean).join(' · ') || r.stage;
+const classification = (r: Result) => [stageLabel(r.stage, tr.stages), categoryLabel(r.category, tr.categories)].filter(Boolean).join(' · ');
 const t = copy(lang);
 const tr = t.results;
 const riders = new Map(getData().riders.map((r) => [r.name, r]));
+// One-day races have no classification to name: the column is left out when every row would be empty.
+const showClass = variant !== 'race' || rows.some((r) => classification(r));
 const placeName = (p: number) => (p <= 3 ? tr.placeName[String(p) as '1' | '2' | '3'] : fill(tr.placeName.other, { n: p }));
 const dateFmt = new Intl.DateTimeFormat(t.meta.locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
 ---
@@ -40,7 +42,7 @@ const dateFmt = new Intl.DateTimeFormat(t.meta.locale, { day: 'numeric', month: 
     <tr>
       <th scope="col" class="col-place">{tr.place}</th>
       {variant !== 'rider' && <th scope="col">{tr.rider}</th>}
-      <th scope="col">{variant === 'race' ? tr.classification : tr.event}</th>
+      {showClass && <th scope="col">{variant === 'race' ? tr.classification : tr.event}</th>}
       {variant === 'rider' && <th scope="col" class="col-date">{tr.date}</th>}
       {variant !== 'featured' && <th scope="col" class="col-source">{tr.source}</th>}
     </tr>
@@ -67,7 +69,7 @@ const dateFmt = new Intl.DateTimeFormat(t.meta.locale, { day: 'numeric', month: 
               </th>
             )}
             {variant === 'race' ? (
-              <td class="event">{classification(r)}</td>
+              showClass && <td class="event">{classification(r) || '—'}</td>
             ) : variant === 'featured' ? (
               <td class="event">{label}</td>
             ) : (

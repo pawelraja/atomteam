@@ -43,6 +43,15 @@ const bestLine = top
       }),
     }, lang)
   : null;
+// Counted from the rows listed below (top-10 places of the latest season with results).
+const count = (max: number) => latest!.rows.filter((r) => (r.position ?? 99) <= max).length;
+const stats = latest
+  ? [
+      { n: count(1), label: tr.stats.wins },
+      { n: count(3), label: tr.stats.podiums },
+      { n: count(10), label: tr.stats.topTen },
+    ].filter((x) => x.n > 0)
+  : [];
 // External profiles appear only once the team has checked them ("verify": false).
 // Previous and next rider, in the roster order of riders.json.
 const all = profileRiders();
@@ -74,8 +83,8 @@ const profiles =
           {tr.back}
         </a>
       </p>
-      <div class="profile__photo card">
-        <Photo lang={lang} dir="riders" file={rider.photo} alt={rider.name} aspect="3:4" sizes="(min-width: 900px) 400px, 100vw" widths={[360, 540, 720, 960]} eager />
+      <div class="profile__photo card" style={`view-transition-name:rider-${slug}`}>
+        <Photo lang={lang} dir="riders" file={rider.photo} alt={rider.name} aspect="3:4" sizes="(min-width: 900px) 510px, 100vw" widths={[360, 540, 720, 960]} eager />
       </div>
       <div class="profile__body">
         <p class="eyebrow">{tr.squadShort[rider.squad]} · {tr.category[rider.category]}</p>
@@ -83,8 +92,6 @@ const profiles =
         <p class="profile__summary">{riderSummary(rider, lang)}{bestLine && ` ${bestLine}`}</p>
         <dl class="facts">
           <div><dt>{tr.nationality}</dt><dd>{countries[rider.nat] ?? rider.nat} /{rider.nat}</dd></div>
-          <div><dt>{tr.team}</dt><dd>{tr.squadShort[rider.squad]}</dd></div>
-          <div><dt>{tr.categoryLabel}</dt><dd>{tr.category[rider.category]}</dd></div>
           <div><dt>{tr.seasons}</dt><dd>{rider.seasons.join(', ')}</dd></div>
           {
             rider.instagram && (
@@ -100,6 +107,16 @@ const profiles =
             )
           }
         </dl>
+        {stats.length > 0 && (
+          <div class="stats">
+            <p class="stats__label" id="stats-label">{fill(tr.stats.label, { season: latest!.season }, lang)}</p>
+            <dl class="stats__row" aria-labelledby="stats-label">
+              {stats.map((x) => (
+                <div><dt>{x.label}</dt><dd>{x.n}</dd></div>
+              ))}
+            </dl>
+          </div>
+        )}
         {rider.bio && <p class="profile__bio">{pick(lang, rider.bio)}</p>}
         <div class="profile__download">
           {
@@ -194,14 +211,14 @@ const profiles =
     transform: scaleX(-1);
   }
   .profile__photo {
-    grid-column: span 4;
+    grid-column: span 5;
     overflow: hidden;
     background: var(--surface-muted);
   }
   .profile__body {
-    grid-column: 6 / span 7;
+    grid-column: 7 / span 6;
     display: grid;
-    gap: 24px;
+    gap: 28px;
   }
   h1 {
     font-size: var(--fs-chapter);
@@ -225,6 +242,34 @@ const profiles =
   }
   .facts dd {
     font-size: 17px;
+  }
+  .stats {
+    display: grid;
+    gap: 12px;
+  }
+  .stats__label {
+    font-size: 14px;
+    color: var(--ink-muted);
+  }
+  .stats__row {
+    display: flex;
+    gap: clamp(28px, 5vw, 64px);
+  }
+  .stats__row div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stats__row dt {
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+  .stats__row dd {
+    order: -1;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1;
+    letter-spacing: var(--ls-number);
+    font-variant-numeric: tabular-nums;
   }
   .profile__summary {
     font-size: 18px;

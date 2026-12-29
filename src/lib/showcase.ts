@@ -112,6 +112,19 @@ export function teaserMonths(events: RaceEvent[], today: ISODate, n = 4) {
     .map((g) => ({ ...g, events: g.events.filter((e) => eventState(e, today) !== 'past'), nextId: next?.id ?? null }));
 }
 
+/* ---------- grids ---------- */
+
+/** Columns (min–max) that fill the last row best, so a logo grid never ends in a lone tile. */
+export function evenColumns(n: number, max: number, min = 4): number {
+  let best = max;
+  let bestGap = Infinity;
+  for (let c = max; c >= min; c--) {
+    const gap = (c - (n % c)) % c;
+    if (gap < bestGap) [best, bestGap] = [c, gap];
+  }
+  return best;
+}
+
 /* ---------- status bar ---------- */
 
 export type StatusBar =

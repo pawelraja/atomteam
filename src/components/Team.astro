@@ -76,10 +76,10 @@ const squads = [
                     name={r.name}
                     chip={r.nat}
                     chipLabel={countries[r.nat] ?? r.nat}
-                    role={r.role ? pick(lang, r.role) : ts.roles[r.squad]}
+                    role={r.role ? pick(lang, r.role) : t.rider.category[r.category]}
                     photo={r.photo}
                     href={riderPath(lang, riderSlug(r))}
-                    linkLabel={ts.profileLink}
+                    transitionName={`rider-${riderSlug(r)}`}
                     isNew={roster.isCurrent && r.new ? fill(ts.newPill, { season }, lang) : null}
                   />
                 </li>
@@ -127,7 +127,7 @@ const squads = [
 
 <style>
   .team {
-    padding-block: 120px;
+    padding-block: var(--chapter-y);
     background: var(--surface-alt);
   }
   .team__inner {
@@ -141,7 +141,13 @@ const squads = [
   .team--home .grid > li:nth-child(n + 9) {
     display: none;
   }
-  @media (max-width: 699px) {
+  /* Full rows only: two rows of three on tablets, two of two on phones. */
+  @media (max-width: 899px) {
+    .team--home .grid > li:nth-child(n + 7) {
+      display: none;
+    }
+  }
+  @media (max-width: 599px) {
     .team--home .grid > li:nth-child(n + 5) {
       display: none;
     }

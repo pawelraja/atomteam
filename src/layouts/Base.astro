@@ -6,6 +6,7 @@ import '@fontsource/inter/latin-ext-400.css';
 import '@fontsource/inter/latin-700.css';
 import '@fontsource/inter/latin-ext-700.css';
 import interLatin from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import interLatinExt from '@fontsource/inter/files/inter-latin-ext-400-normal.woff2?url';
 import '../styles/global.css';
 import { getData } from '../lib/data';
 import { HERO_DESKTOP_MEDIA, HERO_MOBILE_MEDIA, heroSources } from '../lib/hero';
@@ -100,6 +101,8 @@ const jsonLd = graph([...nodes, ...(Astro.props.jsonLd ?? [])]);
     {desktop && <link rel="preload" as="image" imagesrcset={desktop.avif.srcset} imagesizes="100vw" media={HERO_DESKTOP_MEDIA} type="image/avif" fetchpriority="high" />}
 
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
+    {/* Polish letters (ś, ł, ż…) are in a second file: without this the headline waits for the CSS to ask for it. */}
+    {lang === 'pl' && <link rel="preload" as="font" type="font/woff2" href={interLatinExt} crossorigin />}
 
     {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>

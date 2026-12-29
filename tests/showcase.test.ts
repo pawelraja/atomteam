@@ -16,6 +16,7 @@ import { copy } from '../src/lib/i18n';
 import type { Result } from '../src/lib/schemas';
 import { normalizeCalendar } from '../src/lib/season';
 import {
+  evenColumns,
   formatBytes,
   isContactComplete,
   officialRoster,
@@ -232,5 +233,14 @@ describe('small helpers', () => {
     expect(formatBytes(2_400_000, 'pl-PL')).toBe('2,4 MB');
     expect(formatBytes(2_400_000, 'en-GB')).toBe('2.4 MB');
     expect(formatBytes(820_000, 'en-GB')).toBe('820 KB');
+  });
+});
+
+describe('logo grids', () => {
+  it('picks a column count that leaves no lone logo in the last row', () => {
+    expect(evenColumns(15, 8)).toBe(5);
+    expect(evenColumns(16, 8)).toBe(8);
+    expect(evenColumns(17, 8)).toBe(6); // 6 + 6 + 5
+    expect(evenColumns(4, 8)).toBe(4);
   });
 });

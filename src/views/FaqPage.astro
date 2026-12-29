@@ -38,6 +38,7 @@ const jsonLd = [
         items.map((it) => (
           <article class="faq__item" id={it.id} aria-labelledby={`q-${it.id}`}>
             <h2 class="h3" id={`q-${it.id}`}>{it.q}</h2>
+            <div class="faq__answer">
             <p class="body-lg">{it.a}</p>
             {it.link && (
               <p>
@@ -46,6 +47,7 @@ const jsonLd = [
                 </a>
               </p>
             )}
+            </div>
           </article>
         ))
       }
@@ -60,15 +62,29 @@ const jsonLd = [
   .faq__list {
     display: grid;
     gap: 0;
-    max-width: 880px;
   }
   .faq__item {
     display: grid;
-    gap: 12px;
-    padding-block: 32px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 12px 64px;
+    padding-block: 40px;
     border-top: 1px solid var(--line);
   }
+  .faq__item h2 {
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .faq__answer {
+    display: grid;
+    gap: 8px;
+  }
+  @media (max-width: 899px) {
+    .faq__item {
+      grid-template-columns: 1fr;
+    }
+  }
   .faq__item p.body-lg {
+    line-height: 1.55;
     max-width: 68ch;
   }
   @media (max-width: 599px) {

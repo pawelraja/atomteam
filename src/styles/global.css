@@ -25,6 +25,22 @@ html {
   }
 }
 
+/* Moving between pages: a short cross-fade, the header stays put, and a rider's portrait grows from
+   her card into her profile. Browsers without support simply load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.28s;
+  }
+}
+
 body {
   margin: 0;
   background: var(--surface);

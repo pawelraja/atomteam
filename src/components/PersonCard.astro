@@ -1,6 +1,7 @@
 ---
 // Rider / staff card: 3:4 portrait with a chip ("POL", "SZTAB"), name, role, and — for riders — a
-// link to the profile page. The whole card is not a link, so the link text stays the accessible name.
+// name that links to the profile page (the hit area covers the card). The portrait shares a
+// view-transition name with the profile photo, so it grows into the page.
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import type { Lang } from '../lib/i18n';
@@ -14,14 +15,15 @@ interface Props {
   role?: string | null;
   photo: string;
   href?: string | null;
-  linkLabel?: string;
+  /** Shared with the profile page photo; must be unique on the page. */
+  transitionName?: string;
   isNew?: string | null;
 }
-const { lang, name, chip, chipLabel, role, photo, href, linkLabel, isNew } = Astro.props;
+const { lang, name, chip, chipLabel, role, photo, href, transitionName, isNew } = Astro.props;
 ---
 
 <article class="person card">
-  <div class="person__photo">
+  <div class="person__photo" style={transitionName && `view-transition-name:${transitionName}`}>
     <Photo lang={lang} dir="riders" file={photo} alt="" decorative aspect="3:4" sizes="(min-width: 1280px) 190px, (min-width: 900px) 22vw, (min-width: 600px) 30vw, 45vw" widths={[200, 300, 400, 600]} />
     <span class="person__chip">
       <span aria-hidden={chipLabel ? 'true' : undefined}>{chip}</span>
@@ -30,17 +32,15 @@ const { lang, name, chip, chipLabel, role, photo, href, linkLabel, isNew } = Ast
     {isNew && <span class="pill-new person__new">{isNew}</span>}
   </div>
   <div class="person__meta">
-    <h3 class="person__name">{name}</h3>
-    {role && <p class="person__role">{role}</p>}
-    {
-      href && (
-        <a class="person__link" href={href}>
-          {linkLabel}
-          <span class="visually-hidden">: {name}</span>
-          <Icon name="arrow" size={14} />
-        </a>
-      )
-    }
+    <h3 class="person__name">
+      {href ? <a class="person__link" href={href}>{name}</a> : name}
+    </h3>
+    {(role || href) && (
+      <p class="person__role">
+        {role}
+        {href && <span class="person__arrow"><Icon name="arrow" size={16} /></span>}
+      </p>
+    )}
   </div>
 </article>
 
@@ -103,18 +103,28 @@ const { lang, name, chip, chipLabel, role, photo, href, linkLabel, isNew } = Ast
     font-weight: 700;
   }
   .person__role {
-    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
     line-height: 1.4;
     color: #4f4f4f;
   }
   .person__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 32px;
-    margin-top: 2px;
-    font-size: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .person__arrow {
+    flex: none;
     color: var(--accent-strong);
+    transition: transform 0.2s ease;
+  }
+  .person__photo {
+    overflow: hidden;
+  }
+  .person__photo :global(img) {
+    transition: transform 0.5s ease;
   }
   /* Grow the link's hit area to the whole card without making the card itself a link. */
   .person {
@@ -127,5 +137,19 @@ const { lang, name, chip, chipLabel, role, photo, href, linkLabel, isNew } = Ast
   }
   .person:has(.person__link:hover) {
     box-shadow: 0 5px 0 0 rgba(255, 102, 237, 0.8);
+  }
+  .person:has(.person__link:hover) .person__photo :global(img) {
+    transform: scale(1.03);
+  }
+  .person:has(.person__link:hover) .person__arrow {
+    transform: translateX(4px);
+  }
+  /* The focus ring goes round the whole card, which is what the link covers. */
+  .person__link:focus-visible {
+    outline: none;
+  }
+  .person:has(.person__link:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
   }
 </style>

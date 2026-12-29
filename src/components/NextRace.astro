@@ -18,7 +18,9 @@ const season = site.currentSeason;
 const events = calendars.get(season) ?? [];
 const view = nextRaceView(events, season, today);
 const next = view.kind === 'next' ? view : null;
-const soonMonth = view.kind === 'soon' && view.firstMonth ? fill(t.nextRace.soonMonth, { month: t.nextRace.monthsIn[view.firstMonth - 1] }, lang) : null;
+// "Season opens in January" only while January is still ahead or under way; later "Next races in…".
+const openingMonth = Math.min(...events.filter((e) => !e.training && e.status !== 'cancelled').map((e) => e.month));
+const soonMonth = view.kind === 'soon' && view.firstMonth ? fill(view.firstMonth > openingMonth ? t.nextRace.soonNext : t.nextRace.soonMonth, { month: t.nextRace.monthsIn[view.firstMonth - 1] }, lang) : null;
 const icsHref = (id: string) => `/ics/${season}/${id}.ics`;
 
 const clientCopy = {
@@ -26,6 +28,9 @@ const clientCopy = {
   live: t.nextRace.live,
   days: t.nextRace.days,
   soonMonth: t.nextRace.soonMonth,
+  soonNext: t.nextRace.soonNext,
+  soonTitle: fill(t.nextRace.soonTitle, { season }, lang),
+  openingMonth,
   monthsIn: t.nextRace.monthsIn,
   discipline: t.calendar.discipline,
   countries: t.calendar.countryNames,
@@ -58,19 +63,20 @@ const clientCopy = {
     </article>
 
     <div class="next-empty card" data-state="soon" hidden={view.kind !== 'soon'}>
-      <p class="h3">{fill(t.nextRace.soonTitle, { season }, lang)}</p>
-      <p class="body-lg">
-        <span class="next-empty__month" data-f="soonMonth" hidden={!soonMonth}>{soonMonth}</span>
-        <span class="muted"> {t.nextRace.soonLine}</span>
-      </p>
+      <div class="next-empty__text">
+        <h3 class="next-empty__title" data-f="soonMonth">{soonMonth ?? fill(t.nextRace.soonTitle, { season }, lang)}</h3>
+        <p class="body-lg muted">{t.nextRace.soonLine}</p>
+      </div>
       <div class="btn-row">
         <a class="btn btn--primary" href={`#${anchor(lang, 'newsletter')}`}>{fill(t.nextRace.soonCta, { season }, lang)}</a>
       </div>
     </div>
 
     <div class="next-empty card" data-state="complete" hidden={view.kind !== 'complete'}>
-      <p class="h3">{fill(t.nextRace.completeTitle, { season }, lang)}</p>
-      <p class="body-lg muted">{t.nextRace.completeLine}</p>
+      <div class="next-empty__text">
+        <h3 class="next-empty__title">{fill(t.nextRace.completeTitle, { season }, lang)}</h3>
+        <p class="body-lg muted">{t.nextRace.completeLine}</p>
+      </div>
       <div class="btn-row">
         <a class="btn btn--secondary" href={`#${anchor(lang, 'calendar')}`}>{t.nextRace.completeCta}</a>
       </div>
@@ -89,6 +95,9 @@ const clientCopy = {
     live: string;
     days: Record<string, string>;
     soonMonth: string;
+    soonNext: string;
+    soonTitle: string;
+    openingMonth: number;
     monthsIn: string[];
     discipline: Record<string, string>;
     countries: Record<string, string>;
@@ -122,15 +131,20 @@ const clientCopy = {
       f('class').hidden = !e.cls;
       f('ics').setAttribute('href', `/ics/${season}/${e.id}.ics`);
     } else if (view.kind === 'soon') {
-      const m = f('soonMonth');
-      m.hidden = !view.firstMonth;
-      if (view.firstMonth) m.textContent = fill(c.soonMonth, { month: c.monthsIn[view.firstMonth - 1] }, lang);
+      f('soonMonth').textContent = view.firstMonth
+        ? fill(view.firstMonth > c.openingMonth ? c.soonNext : c.soonMonth, { month: c.monthsIn[view.firstMonth - 1] }, lang)
+        : c.soonTitle;
     }
   }
 </script>
 
 <style>
+  .next {
+    padding-top: 0;
+    padding-bottom: clamp(56px, 6vw, 80px);
+  }
   .next__heading {
+    font-size: var(--fs-h3);
     margin-bottom: var(--s-5);
   }
   .next-card {
@@ -173,19 +187,26 @@ const clientCopy = {
     border-color: var(--ink);
   }
   .next-empty {
-    display: grid;
-    gap: var(--s-3);
-    justify-items: start;
-    padding: clamp(24px, 4vw, 48px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4) var(--s-5);
+    padding: clamp(24px, 3vw, 40px);
     background: var(--surface);
     border: 1px solid var(--accent);
   }
-  .next-empty__month {
-    font-weight: 700;
+  .next-empty__text {
+    display: grid;
+    gap: var(--s-1);
+  }
+  .next-empty__title {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: -0.02em;
   }
   .next-empty[hidden],
-  .next-card[hidden],
-  .next-empty__month[hidden] {
+  .next-card[hidden] {
     display: none;
   }
   @media (max-width: 899px) {

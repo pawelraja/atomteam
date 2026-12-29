@@ -32,8 +32,9 @@ async function encode(file: string, crop: [number, number], widths: number[], fo
     height,
     fit: 'cover',
     format,
-    // The hero sits under a dark gradient with text on top, so it tolerates stronger compression.
-    quality: format === 'avif' ? 45 : 68,
+    // Phones have dense screens that hide compression, and the hero decides how fast the page
+    // feels there; wide screens show the riders large, without a dark wash, so they get more.
+    quality: crop[0] < crop[1] ? (format === 'avif' ? 42 : 64) : format === 'avif' ? 55 : 74,
   });
   return {
     srcset: result.srcSet.attribute,
@@ -57,7 +58,7 @@ async function build(file: string, crop: [number, number], widths: number[]): Pr
 export async function heroSources() {
   const desktop = await build('hero.jpg', [16, 9], [960, 1440, 1920, 2560]);
   const mobile =
-    (await build('hero-mobile.jpg', [4, 5], [360, 540, 720, 1080])) ??
-    (await build('hero.jpg', [4, 5], [360, 540, 720, 1080]));
+    (await build('hero-mobile.jpg', [4, 5], [360, 540, 750, 900, 1080])) ??
+    (await build('hero.jpg', [4, 5], [360, 540, 750, 900, 1080]));
   return { desktop, mobile };
 }
